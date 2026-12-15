@@ -59,7 +59,7 @@ Each invocation records the resulting IDs in `split_manifest.csv`; that manifest
 python prepare_isic.py --dataset ISIC2017 --images /data/ISIC2017/images --masks /data/ISIC2017/masks --split-mode sorted --output datasets/isic2017
 ```
 
-The sorted alternative has the correct counts but does not reproduce the legacy filesystem ordering. The exact historical ID manifest was not archived, so the repository reproduces the documented UltraLight VM-UNet split procedure but cannot independently prove byte-for-byte identity with the historical machine's filesystem order. The script writes `split_manifest.csv` and `SPLIT_SOURCE.txt` beside the arrays.
+The sorted alternative has the correct counts but does not reproduce the legacy filesystem ordering. The ordered split manifests actually used in the reported experiments are archived in `splits/` and can be passed with `--split-manifest` to reproduce the data arrays exactly. The script writes `split_manifest.csv` and `SPLIT_SOURCE.txt` beside the arrays.
 
 The runtime preprocessing matches the formal code: each split is standardized using its own array-wide mean and standard deviation, then each image is min-max scaled to `[0,255]`. Training augmentation independently applies random 90-degree rotation plus flip with probability 0.5 and an integer 20--79 degree nearest-neighbor rotation with probability 0.5. The original ISIC preparation used bilinear resizing for both images and masks; this behavior is retained.
 
